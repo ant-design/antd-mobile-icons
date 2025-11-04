@@ -1,6 +1,5 @@
 const gulp = require("gulp");
 const babel = require("gulp-babel");
-const terser = require("gulp-terser");
 const del = require("del");
 const { optimize } = require("svgo");
 const through = require("through2");
@@ -48,23 +47,6 @@ function buildCJS() {
       })
     )
     .pipe(optimizeSvgPathsWithSvgo())
-    .pipe(
-      terser({
-        compress: {
-          drop_console: false, // 是否移除 console
-          pure_funcs: ["console.log"], // 移除特定的函数调用
-        },
-        format: {
-          comments: false, // 移除所有注释
-          beautify: false, // 不美化输出
-          indent_level: 0, // 缩进级别为0
-          semicolons: true, // 使用分号
-        },
-        mangle: {
-          toplevel: true, // 混淆变量名
-        },
-      })
-    )
     .pipe(gulp.dest("cjs/"));
 }
 

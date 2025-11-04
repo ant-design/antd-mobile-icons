@@ -28,10 +28,7 @@
     "@babel/plugin-transform-modules-commonjs": "^7.15.4",
     "del": "^5.1.0",
     "gulp": "^4.0.2",
-    "gulp-babel": "^8.0.0"
-  },
-  "dependencies": {
-    "gulp-terser": "^2.1.0",
+    "gulp-babel": "^8.0.0",
     "svgo": "^4.0.0",
     "through2": "^4.0.2"
   }
